@@ -1,10 +1,10 @@
 {
-  "name": "agent-git-collab",
+  "name": "yappy-skill",
   "interface": { "displayName": "Yappy Skill" },
   "plugins": [
     {
-      "name": "agent-git-collab",
-      "source": { "source": "url", "url": "https://github.com/scao7/yappy-skill.git", "ref": "main" },
+      "name": "yappy-skill",
+      "source": { "source": "local", "path": "./" },
       "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
       "category": "Productivity"
     }

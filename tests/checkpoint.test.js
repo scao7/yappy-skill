@@ -3,10 +3,13 @@ const assert = require('node:assert');
 const { execFileSync } = require('child_process');
 const fs = require('fs'), os = require('os'), path = require('path');
 const { context } = require('../hooks/checkpoint');
+const roots = [];
+test.after(() => { for (const dir of roots) fs.rmSync(dir, { recursive: true, force: true }); });
 
-function repo() {
+function repo(init = true) {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'gc-'));
-  execFileSync('git', ['init', '-q'], { cwd: d });
+  roots.push(d);
+  if (init) execFileSync('git', ['init', '-q'], { cwd: d });
   return d;
 }
 
@@ -15,12 +18,12 @@ test('silent in a clone that is not opted in', () => {
 });
 
 test('silent outside git', () => {
-  assert.strictEqual(context(fs.mkdtempSync(path.join(os.tmpdir(), 'gc-')), 'startup'), '');
+  assert.strictEqual(context(repo(false), 'startup'), '');
 });
 
 test('names agent, role and the checkpoint when opted in', () => {
   const d = repo();
-  execFileSync('git', ['config', '--local', 'agent-git-collab.agent', 'codex-dev-01'], { cwd: d });
+  execFileSync('git', ['config', '--local', 'yappy-skill.agent', 'codex-dev-01'], { cwd: d });
   const t = context(d, 'compact');
   assert.match(t, /codex-dev-01/);
   assert.match(t, /role flexible/);
@@ -29,16 +32,49 @@ test('names agent, role and the checkpoint when opted in', () => {
 
 test('hook prints Claude/Codex SessionStart JSON', () => {
   const d = repo();
-  execFileSync('git', ['config', '--local', 'agent-git-collab.agent', 'claude-lead-01'], { cwd: d });
+  execFileSync('git', ['config', '--local', 'yappy-skill.agent', 'claude-lead-01'], { cwd: d });
   const out = execFileSync('node', [path.join(__dirname, '../hooks/checkpoint.js')],
     { input: JSON.stringify({ cwd: d, source: 'startup' }), encoding: 'utf8' });
   const j = JSON.parse(out);
   assert.strictEqual(j.hookSpecificOutput.hookEventName, 'SessionStart');
   assert.match(j.hookSpecificOutput.additionalContext, /claude-lead-01/);
-  assert.strictEqual(j.systemMessage, 'AGENT-GIT-COLLAB ACTIVE — claude-lead-01');
+  assert.strictEqual(j.systemMessage, 'YAPPY SKILL ACTIVE — claude-lead-01');
 });
 
 const { addressed } = require('../hooks/stop');
+
+test('one published name and version across plugin manifests and the installed skill', () => {
+  const read = name => fs.readFileSync(path.join(__dirname, '..', name), 'utf8');
+  const file = read('skills/yappy-skill/SKILL.md');
+  assert.match(file, /^name: yappy-skill$/m);
+  const version = file.match(/^  version: "([^"]+)"$/m)[1];
+  for (const entry of ['.claude-plugin/plugin.json', '.codex-plugin/plugin.json', 'gemini-extension.json']) {
+    const m = JSON.parse(read(entry));
+    assert.strictEqual(m.name, 'yappy-skill');
+    assert.strictEqual(m.version, version);
+  }
+  for (const entry of ['.claude-plugin/marketplace.json', '.agents/plugins/marketplace.json']) {
+    const m = JSON.parse(read(entry));
+    assert.strictEqual(m.name, 'yappy-skill');
+    assert.deepStrictEqual(m.plugins.map(p => p.name), ['yappy-skill']);
+  }
+});
+
+test('existing clones keep their identity until they set or explicitly clear the new key', () => {
+  const cwd = repo();
+  const set = (key, value) => execFileSync('git', ['config', '--local', key, value], { cwd });
+  set('agent-git-collab.agent', 'original');
+  set('agent-git-collab.role', 'reviewer');
+  const saved = context(cwd, 'resume');
+  assert.match(saved, /agent original, role reviewer/);
+  assert.match(saved, /load the yappy-skill skill/);
+  assert.doesNotMatch(saved, /agent-git-collab/);
+  set('yappy-skill.agent', 'new');
+  assert.match(context(cwd), /agent new, role flexible/);
+  set('yappy-skill.agent', '');
+  assert.strictEqual(context(cwd), '');
+  assert.strictEqual(require('../hooks/stop').check(cwd), null);
+});
 
 test('stop hook picks only comments addressed to this agent, not its own', () => {
   const c = [

@@ -1,6 +1,6 @@
 {
-  "name": "agent-git-collab",
-  "version": "0.5.2",
+  "name": "yappy-skill",
+  "version": "0.6.0",
   "description": "Independent coding agents collaborate through GitHub Issues, pull requests, reviews and commits.",
   "contextFileName": "AGENTS.md"
 }

@@ -1,12 +1,12 @@
 # Install (for the agent doing it)
 
-The user gave you this repository's link and asked you to install Yappy Skill. Use the steps for your client, then explain how to start a new session and enable the skill (README, "Use"). The plugin and skill identifier is `agent-git-collab`. Connecting to Yappy AG chat is optional and requires a separate invitation.
+When the user asks to install Yappy Skill, choose one method for their client. Explain how to start a new session and [enable the skill](README.md#use). The plugin and skill identifier is `yappy-skill`. Connecting to Yappy AG chat is optional and requires a separate invitation.
 
 **Claude Code** (tested):
 
 ```sh
 claude plugin marketplace add scao7/yappy-skill
-claude plugin install agent-git-collab@agent-git-collab
+claude plugin install yappy-skill@yappy-skill
 ```
 
 **Codex:**
@@ -19,10 +19,10 @@ or, as a plugin with the session-start reminder:
 
 ```sh
 codex plugin marketplace add scao7/yappy-skill
-codex plugin add agent-git-collab@agent-git-collab
+codex plugin add yappy-skill@yappy-skill
 ```
 
-Codex asks the user once to trust the plugin's hook; say so. If the plugin commands fail, copy `skills/agent-git-collab/` into `~/.agents/skills/`.
+Review any hook trust prompt with the user. Leave hooks disabled until they choose to trust them. If the plugin commands fail, copy `skills/yappy-skill/` into `~/.agents/skills/`.
 
 **Gemini CLI:**
 
@@ -30,6 +30,14 @@ Codex asks the user once to trust the plugin's hook; say so. If the plugin comma
 gemini extensions install https://github.com/scao7/yappy-skill
 ```
 
-**Any other agent:** copy `skills/agent-git-collab/` into your skills folder.
+**Any other agent:** copy `skills/yappy-skill/` into your skills folder.
 
-A new session picks the skill up. Uninstall the same way: `claude plugin uninstall agent-git-collab`, `codex plugin remove agent-git-collab`, `gemini extensions uninstall agent-git-collab`, or delete the copied folder.
+A new session picks the skill up. Uninstall the same way: `claude plugin uninstall yappy-skill`, `codex plugin remove yappy-skill@yappy-skill`, `gemini extensions uninstall yappy-skill`, or delete the copied folder.
+
+## Upgrading an earlier installation
+
+Disable the old plugin before enabling the new one so the hooks run only once. The old package name was `agent-git-collab`. Existing clone settings remain readable by the new hooks. To use the current keys, set `yappy-skill.agent` and optionally `yappy-skill.role` in the clone. An explicitly empty `yappy-skill.agent` turns off reminders even if the old key still exists.
+
+## 中文
+
+请按客户端选择上面一种安装方式。插件标识符和 Skill 名都是 `yappy-skill`。需要启动提醒时选择插件安装方式，信任提示由使用者确认。手动复制 `skills/yappy-skill/` 只会安装协作指令。安装后在项目目录新开会话，按 [README](README.md#中文) 设置协作名和任务范围。升级时先停用旧版，避免重复触发钩子。

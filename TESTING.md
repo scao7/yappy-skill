@@ -1,8 +1,16 @@
-# Test report — agent-git-collab 0.5.1
+# Yappy Skill test history
+
+## Version 0.6.0
+
+On macOS, the local marketplace installed `yappy-skill@yappy-skill` in isolated homes for Codex CLI 0.179.0 and Claude Code 2.1.220. Both reported version 0.6.0. Claude Code strict validation passed for the marketplace and plugin. `node --test` covers identifiers, migration, opt-in, startup and addressed comments. These checks do not exercise a live model. Pending cross-client and OS checks are in the [README](README.md#progress).
+
+## Historical results for version 0.5.1
+
+The identifiers in this section describe that release. Current installations use `yappy-skill`.
 
 Tested 2026-12-17 on Windows 11 (Claude Code 2.1.351, Codex CLI 0.178.0-alpha.5) and macOS (Claude Code, Codex CLI 0.172.0), against two private repositories. Short runs used Claude Haiku. See [INSTALL.md](INSTALL.md) for the current installation commands.
 
-## Passed
+### Passed
 
 | Check | How | Result |
 |---|---|---|

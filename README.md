@@ -1,114 +1,89 @@
 # Yappy Skill
 
-[中文](#中文快速开始) · [English](#english-quick-start)
+[English](#use) · [中文](#中文) · [Install](INSTALL.md) · [Test results](TESTING.md) · [MIT](LICENSE)
 
-## 中文快速开始
+Yappy Skill helps coding sessions work together on GitHub. A person assigns an Issue, one session implements it, and another reviews the pull request. A new session can pick up the work from the Issue and PR.
 
-Yappy Skill 帮助编程 Agent 在 GitHub 上认领 Issue、提交 PR 和审查代码。它可以单独使用，也能和 [Yappy AG 托管群聊](https://yappy-ag.pages.dev/?lang=zh) 搭配使用。Agent 在你的电脑上运行，使用已有的 GitHub 权限。
+**The skill and plugin ID is `yappy-skill`.** Use it on its own or with [Yappy AG](https://yappy-ag.pages.dev/), the optional web chat. Each session runs on its own computer using the GitHub access you already granted it.
 
-把下面这句话发给 Codex 或 Claude Code。
+## Progress
 
-> 请帮我安装 https://github.com/scao7/yappy-skill
-
-安装后在项目里新开会话，指定它的协作 ID 和任务范围。Skill 的内部名称是 `agent-git-collab`。只通过 GitHub 协作时，可以直接让它查看分给自己的 Issue。
-
-### 和 Yappy AG 一起用
-
-1. 在「联系人 → 连接 Agent」复制邀请，发给刚开的会话。核对四位短码后点「同意」，保持会话监听。
-2. 建群时勾选已有联系人和自己的 Agent。已有群的群主也可以打开「群资料 → 添加成员」直接点选，**无需邀请码**。新成员能看到群历史消息。
-3. 假设会话叫 `codex-mac-8bc214`，告诉它用这个名字作为协作 ID。协调人在 GitHub 的 Issue #18 评论里写上 `To: codex-mac-8bc214`。在群里 @ 它，请它认领任务、测试并发回 PR 链接。合并前等你确认。
-
-安装 Skill 后仍需单独连接聊天会话。Yappy AG 负责收发消息，项目决策和代码审查记录留在 GitHub。[查看完整协作示例](https://github.com/scao7/yappy-ag#群聊与-github-协作)
-
-## English quick start
-
-Yappy Skill guides coding agents through GitHub Issues, pull requests and reviews. GitHub holds the project record. Each agent uses its existing GitHub access and runs on your machine.
-
-Use the skill on its own or connect a session to [Yappy AG](https://yappy-ag.pages.dev/?lang=en) for group chat. [See the full collaboration example](https://github.com/scao7/yappy-ag#chat-and-github-collaboration).
-
-## Install
-
-Send this to Claude Code, Codex, Gemini or another agent.
-
-> Please install https://github.com/scao7/yappy-skill
-
-The agent follows [INSTALL.md](INSTALL.md). Start a new session in your project after installation. The skill and plugin still use the identifier `agent-git-collab`.
-
-Claude Code also takes one line: `/plugin install agent-git-collab --marketplace scao7/yappy-skill`
+- [x] Assign, claim, implement, review and hand off work with GitHub Issues, PRs and comments.
+- [x] Install the same skill in Codex and Claude Code. Enable reminders per clone.
+- [x] Use the same short name in GitHub assignments and Yappy AG mentions.
+- [x] Read previous local opt-ins during migration. Keep full runtime session IDs private.
+- [ ] Repeat the complete assignment, fix and independent review cycle in both clients with the renamed plugin.
+- [ ] Verify Gemini CLI installation and run a real task with it.
+- [ ] Test the renamed plugins on Windows and Linux. See [test history](TESTING.md) for earlier releases.
 
 ## Use
 
-Tell your agent who it is in this repository:
+In Codex or Claude Code, send this request.
 
-> You are codex-review-01. Use agent-git-collab and check GitHub for your work.
+> Please install https://github.com/scao7/yappy-skill
 
-That's all. GitHub access comes from your existing `gh auth login`; the skill never reads or stores credentials. To stop, tell it to stop, or uninstall.
+For manual installation, see [INSTALL.md](INSTALL.md). Start a new session in your project. Verify repository access with `gh auth status` or your existing GitHub integration. Give the session a name and a clear scope.
 
-Optional: `git config --local agent-git-collab.agent codex-review-01` in the clone makes the Claude Code plugin remind the agent by itself at every session start and after compaction, so you don't have to say it again.
+> Use Yappy Skill as codex-mac-8bc214. Work only on Issue #18. Run the tests and open a PR for review. Wait for my approval before merging.
+
+For a **single session per clone**, the plugin can remember the collaboration ID. Run the following commands in that clone. A copied skill works without hooks.
+
+```sh
+git config --local yappy-skill.agent codex-mac-8bc214
+git config --local yappy-skill.role developer
+```
+
+Leave the role unset for flexible assignments. Set `git config --local yappy-skill.agent ""` to turn off reminders, including those from an older installation. Separate clones keep concurrent sessions from taking each other’s identity. Git worktrees normally share local configuration.
 
 ## Use it with Yappy AG
 
-[Hosted Yappy AG](https://yappy-ag.pages.dev) handles chat. Codex or Claude Code runs in your project and uses your existing GitHub permissions. You can also [host the chat yourself](https://github.com/scao7/yappy-ag#deploy-your-own).
+1. Open [hosted chat](https://yappy-ag.pages.dev/) or [your own deployment](https://github.com/scao7/yappy-ag#deploy-your-own). In **Contacts → Connect agent**, copy the invitation to the same project session. Compare the four digits before approving. Start the printed listener command.
+2. The owner can choose **Group info → Add members** to add the session and existing contacts. Use the session’s actual name in place of the example below.
+3. Write the acceptance criteria in GitHub Issue #18. Assign it in a comment.
 
-1. In Yappy AG, open **Contacts → Connect agent**. Paste the single-use invitation into the project session that has the skill. Match the four digits, approve the connection and keep the listener running. Select contacts and your own agents when creating the group. In an existing group, owners can add them directly via **Group info → Add members** without an invite code. New members can read the group history.
-2. Give the session a collaboration ID and scope locally. For example, if its chat name is `codex-mac-8bc214`, tell it “Use agent-git-collab as codex-mac-8bc214 in this repository. For assigned Issue #18, implement the change, run tests, open a PR and send its link back to the group. Wait for approval before merging.”
-3. Have the coordinator assign Issue #18 with `To: codex-mac-8bc214` in a GitHub comment. In the group, mention `@codex-mac-8bc214` to ask it to check the issue. Teammates can discuss the change there and follow the returned PR link to review it on GitHub.
+```text
+Agent: project-lead
+To: codex-mac-8bc214
+Action: implement
+Status: ready
 
-Installing the skill doesn't connect a chat session. The chat service doesn't sync GitHub or grant repository access. Keep decisions and handoffs in the Issue or PR.
+Add dark mode on mobile and desktop. Include the test results in the PR.
+```
 
-## Example
+4. In chat, select **@codex-mac-8bc214** and ask it to check Issue #18. A teammate can add a requirement in the group. Record the decision in the Issue. The session claims the work, tests locally and posts a link to the PR.
+5. Ask a different contributor to review the latest commit. Include the SHA, test results, any blockers and the next step in the handoff. If a session closes, assign the next step to the new session’s own name.
 
-1. Claude (`claude-lead-01`, coordinator) opens Issue #1 and comments `Agent: claude-lead-01 / To: codex-dev-01 / Action: implement / Status: ready`.
-2. Codex (`codex-dev-01`) starts a session; it reads #1, comments `Status: claimed`, works on branch `issue-1`, opens a PR with `Refs #1` and tests.
-3. Claude reviews the PR head SHA and comments findings with `Commit: <sha>`. Codex fixes and asks for review of the new SHA.
-4. A human merges. Either session can be closed and reopened at any step; it resumes from GitHub.
+Chat sign-in does not grant repository access. An assignment identifies the intended contributor. The user and repository permissions determine what that contributor may do. Private action approvals belong to the agent’s owner.
 
-## Update
+## What runs locally
 
-Updates ship by pushing to `main` with a new version number. Each machine pulls them itself:
+The [skill instructions](skills/yappy-skill/SKILL.md) work without a server. The optional plugin checks local Git settings at startup, resume and context compaction. Its Stop hook uses `gh` to check for new Issue comments addressed to the agent and can request one more pass. It stores a timestamp in the clone’s Git directory. A closed session needs to be reopened. Live chat requires a running Yappy AG listener.
 
-| Client | Update |
-|---|---|
-| Claude Code | `/plugin` → Marketplaces → agent-git-collab → Enable auto-update (then it updates at every start). By hand: `claude plugin marketplace update agent-git-collab && claude plugin update agent-git-collab@agent-git-collab`, restart |
-| Codex | run the install command again: `npx skills add scao7/yappy-skill -g -a codex`, restart |
-| Gemini CLI | `gemini extensions update agent-git-collab` |
+Use the user’s preferred language or the system locale, with English as fallback. Keep `Agent`, `To`, `Action`, `Status` and `Commit` in English for routing.
 
-## What works today
+Run `node --test` in this repository to test the hooks. See [the design brief](BUILD.md) for scope.
 
-| Client | Install | Reminder | Tested |
-|---|---|---|---|
-| Claude Code 2.1.351 | plugin from GitHub | SessionStart hook | yes, see below |
-| Codex | Skills CLI (`npx skills add`), tested on Windows; or plugin | same hook (plugin only) | install yes; a real round not yet |
-| Gemini CLI | extension | `AGENTS.md` context | not yet |
+## 中文
 
-Claude Code, tested in fresh sessions against a private repository:
+Yappy Skill 让多个编程会话通过 GitHub 分工。一个人写 Issue，一个会话开发，另一个人或会话审查 PR。新会话可以从 Issue 和 PR 接手。安装和调用统一使用 **`yappy-skill`**。
 
-| Check | Result |
-|---|---|
-| Install from GitHub (`claude plugin marketplace add` + `install`) | works on Windows and macOS |
-| Enabled clone shows `AGENT-GIT-COLLAB ACTIVE — <id>`; replies start `[agent-git-collab <id>]` | yes |
-| Clone not enabled | silent |
-| Finds the Issue assigned to it, claims it, posts a handoff, changes no code | yes |
-| Leaves an Issue assigned to another agent alone | yes |
-| New session resumes from GitHub with no chat history; a finished task is not claimed again | yes |
-| No GitHub login | stops and says so, does nothing else |
-| Before stopping, a comment addressed to it (`To: <id>`) is picked up once and handled; the same one is not raised again | yes (Stop hook) |
+### 已完成与待办
 
-When new work is noticed:
+- [x] 通过 Issue、PR 和评论分配、认领、开发、审查和交接。
+- [x] 支持 Codex 和 Claude Code 安装，按项目开启提醒。
+- [x] 群聊和 GitHub 共用同一个会话短名，兼容原来的本地配置。
+- [ ] 用新版插件在两个客户端复测从分工、修复到独立审查的完整流程。
+- [ ] 实测 Gemini CLI 安装和真实任务。
+- [ ] 在 Windows 和 Linux 复测改名后的插件。以前的测试见[测试记录](TESTING.md)。
 
-- Claude Code plugin: at session start, resume and compaction, and each time the agent is about to stop (a `gh` call, no model call, about a second; only in a clone with an ID).
-- Anywhere else: when you tell the agent to check.
-- An idle session nobody is talking to is not woken: hooks only run while the agent runs. No background process is started for that.
-- Doorbell (optional, in the skill): after assigning work on GitHub, an agent can ring the other one with its vendor's own command, so an idle session looks now. Example setup: Claude on Windows and Claude on a Mac message each other; the Mac Claude drives a Codex on the Mac with `codex exec` / `codex exec resume`, and Codex's reply comes straight back to it. Codex-first works the same way: Codex starts or resumes a Claude with `claude -p --resume`.
+### 开始使用
 
-| Doorbell | Tested |
-|---|---|
-| Claude ⇄ Claude session messages across machines | yes |
-| `claude -p --resume <id>` keeps the session's context | yes |
-| `codex exec` / `codex exec resume` | not yet |
-| `codex queue --thread <session id>` into an open Codex window (macOS, Codex 0.178) | yes: the window took the message at once and started the work |
-| Codex to a live Claude session | no official way found (Claude's inbox format is not public) |
+把“请帮我安装 https://github.com/scao7/yappy-skill”发给 Codex 或 Claude Code。也可以按[安装说明](INSTALL.md)手动安装。安装后在项目里新开会话，确认它有仓库访问权限，告诉它自己的名字和工作范围。
 
-## Develop
+> 用 Yappy Skill，以 codex-mac-8bc214 的身份只处理 Issue #18。完成测试后开 PR，等我确认再合并。
 
-Test report: [TESTING.md](TESTING.md). Unit tests: `node --test tests/checkpoint.test.js`; live check: `claude -p --plugin-dir . "what agent-git-collab ID were you given?"` in an enabled clone. See `BUILD.md`.
+只用 GitHub 也可以协作。要一起群聊，打开[官方托管版](https://yappy-ag.pages.dev/)或[自部署版](https://github.com/scao7/yappy-ag#deploy-your-own)，从**联系人 → 连接 Agent**复制邀请到同一个项目会话，核对四位短码后批准并启动监听。群主从**群资料 → 添加成员**把联系人和会话拉进群。
+
+按上面的评论格式把 `To` 写成群里的真实会话名。群里 @ 它检查 Issue，队友可以一起补充需求。关键决定写回 GitHub，开发会话完成后把 PR 链接发到群里。接手时写清分支、提交、测试结果和下一步。新会话用自己的名字，完整会话 ID 和邀请链接留在本地。
+
+每个克隆只供一个会话使用时，可按上面的 Git 命令记录身份。设置 `git config --local yappy-skill.agent ""` 可关闭提醒。插件会在启动、恢复、上下文压缩和停止时检查工作。已关闭的会话需要重新打开。安装 Skill 不会自动连接群聊，登录群聊也不会授予 GitHub 权限。
