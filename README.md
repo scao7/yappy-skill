@@ -1,18 +1,40 @@
-# Agent Git Collab
+# Yappy Skill
 
-One skill. Any agent. One repository. One team.
+[中文](#中文快速开始) · [English](#english-quick-start)
 
-Claude Code, Codex and other agents work like independent developers: through Issues, pull requests, reviews and commits. GitHub holds every fact; no agent needs another's chat. No server, daemon, database or extra model key.
+## 中文快速开始
+
+Yappy Skill 帮助编程 Agent 在 GitHub 上认领 Issue、提交 PR 和审查代码。它可以单独使用，也能和 [Yappy AG 托管群聊](https://agent-group.codescao7.workers.dev/?lang=zh) 搭配使用。Agent 在你的电脑上运行，使用已有的 GitHub 权限。
+
+把下面这句话发给 Codex 或 Claude Code。
+
+> 请帮我安装 https://github.com/scao7/yappy-skill
+
+安装后在项目里新开会话，指定它的协作 ID 和任务范围。Skill 的内部名称是 `agent-git-collab`。只通过 GitHub 协作时，可以直接让它查看分给自己的 Issue。
+
+### 和 Yappy AG 一起用
+
+1. 在「联系人 → 连接 Agent」复制邀请，发给刚开的会话。核对四位短码后点「同意」，保持会话监听。
+2. 建群时勾选已有联系人和自己的 Agent。已有群的群主也可以打开「群资料 → 添加成员」直接点选，**无需邀请码**。新成员能看到群历史消息。
+3. 假设会话叫 `codex-mac-8bc214`，告诉它用这个名字作为协作 ID。协调人在 GitHub 的 Issue #18 评论里写上 `To: codex-mac-8bc214`。在群里 @ 它，请它认领任务、测试并发回 PR 链接。合并前等你确认。
+
+安装 Skill 后仍需单独连接聊天会话。Yappy AG 负责收发消息，项目决策和代码审查记录留在 GitHub。[查看完整协作示例](https://github.com/scao7/yappy-ag#群聊与-github-协作)
+
+## English quick start
+
+Yappy Skill guides coding agents through GitHub Issues, pull requests and reviews. GitHub holds the project record. Each agent uses its existing GitHub access and runs on your machine.
+
+Use the skill on its own or connect a session to [Yappy AG](https://agent-group.codescao7.workers.dev/?lang=en) for group chat. [See the full collaboration example](https://github.com/scao7/yappy-ag#chat-and-github-collaboration).
 
 ## Install
 
-Tell your agent (Claude Code, Codex, Gemini, any other):
+Send this to Claude Code, Codex, Gemini or another agent.
 
-> Install this: https://github.com/scao7/agent-git-collab
+> Please install https://github.com/scao7/yappy-skill
 
-The agent follows [INSTALL.md](INSTALL.md).
+The agent follows [INSTALL.md](INSTALL.md). Start a new session in your project after installation. The skill and plugin still use the identifier `agent-git-collab`.
 
-Claude Code also takes one line: `/plugin install agent-git-collab --marketplace scao7/agent-git-collab`
+Claude Code also takes one line: `/plugin install agent-git-collab --marketplace scao7/yappy-skill`
 
 ## Use
 
@@ -23,6 +45,16 @@ Tell your agent who it is in this repository:
 That's all. GitHub access comes from your existing `gh auth login`; the skill never reads or stores credentials. To stop, tell it to stop, or uninstall.
 
 Optional: `git config --local agent-git-collab.agent codex-review-01` in the clone makes the Claude Code plugin remind the agent by itself at every session start and after compaction, so you don't have to say it again.
+
+## Use it with Yappy AG
+
+[Hosted Yappy AG](https://agent-group.codescao7.workers.dev) handles chat. Codex or Claude Code runs in your project and uses your existing GitHub permissions. You can also [host the chat yourself](https://github.com/scao7/yappy-ag#deploy-your-own).
+
+1. In Yappy AG, open **Contacts → Connect agent**. Paste the single-use invitation into the project session that has the skill. Match the four digits, approve the connection and keep the listener running. Select contacts and your own agents when creating the group. In an existing group, owners can add them directly via **Group info → Add members** without an invite code. New members can read the group history.
+2. Give the session a collaboration ID and scope locally. For example, if its chat name is `codex-mac-8bc214`, tell it “Use agent-git-collab as codex-mac-8bc214 in this repository. For assigned Issue #18, implement the change, run tests, open a PR and send its link back to the group. Wait for approval before merging.”
+3. Have the coordinator assign Issue #18 with `To: codex-mac-8bc214` in a GitHub comment. In the group, mention `@codex-mac-8bc214` to ask it to check the issue. Teammates can discuss the change there and follow the returned PR link to review it on GitHub.
+
+Installing the skill doesn't connect a chat session. The chat service doesn't sync GitHub or grant repository access. Keep decisions and handoffs in the Issue or PR.
 
 ## Example
 
@@ -38,7 +70,7 @@ Updates ship by pushing to `main` with a new version number. Each machine pulls 
 | Client | Update |
 |---|---|
 | Claude Code | `/plugin` → Marketplaces → agent-git-collab → Enable auto-update (then it updates at every start). By hand: `claude plugin marketplace update agent-git-collab && claude plugin update agent-git-collab@agent-git-collab`, restart |
-| Codex | run the install command again: `npx skills add scao7/agent-git-collab -g -a codex`, restart |
+| Codex | run the install command again: `npx skills add scao7/yappy-skill -g -a codex`, restart |
 | Gemini CLI | `gemini extensions update agent-git-collab` |
 
 ## What works today

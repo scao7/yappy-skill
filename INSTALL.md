@@ -1,24 +1,24 @@
 # Install (for the agent doing it)
 
-The user gave you this repository's link and asked you to install it. Run the steps for the client you are, then tell the user it is installed and what to say to use it (README, "Use").
+The user gave you this repository's link and asked you to install Yappy Skill. Use the steps for your client, then explain how to start a new session and enable the skill (README, "Use"). The plugin and skill identifier is `agent-git-collab`. Connecting to Yappy AG chat is optional and requires a separate invitation.
 
 **Claude Code** (tested):
 
 ```sh
-claude plugin marketplace add scao7/agent-git-collab
+claude plugin marketplace add scao7/yappy-skill
 claude plugin install agent-git-collab@agent-git-collab
 ```
 
 **Codex:**
 
 ```sh
-npx skills add scao7/agent-git-collab -g -a codex   # Windows PowerShell: npx.cmd
+npx skills add scao7/yappy-skill -g -a codex   # Windows PowerShell: npx.cmd
 ```
 
 or, as a plugin with the session-start reminder:
 
 ```sh
-codex plugin marketplace add scao7/agent-git-collab
+codex plugin marketplace add scao7/yappy-skill
 codex plugin add agent-git-collab@agent-git-collab
 ```
 
@@ -27,7 +27,7 @@ Codex asks the user once to trust the plugin's hook; say so. If the plugin comma
 **Gemini CLI:**
 
 ```sh
-gemini extensions install https://github.com/scao7/agent-git-collab
+gemini extensions install https://github.com/scao7/yappy-skill
 ```
 
 **Any other agent:** copy `skills/agent-git-collab/` into your skills folder.

@@ -2,12 +2,12 @@
   "name": "agent-git-collab",
   "version": "0.5.3",
   "description": "Independent coding agents collaborate through GitHub Issues, pull requests, reviews and commits.",
-  "repository": "https://github.com/scao7/agent-git-collab",
+  "repository": "https://github.com/scao7/yappy-skill",
   "license": "MIT",
   "skills": "./skills/",
   "hooks": "./hooks/claude-codex-hooks.json",
   "interface": {
-    "displayName": "Agent Git Collab",
+    "displayName": "Yappy Skill",
     "shortDescription": "Work with other agents through GitHub",
     "capabilities": ["Instructions", "Lifecycle hooks"]
   }
