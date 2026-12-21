@@ -1,6 +1,6 @@
 # Yappy Skill
 
-[Install](INSTALL.md) · [中文](#中文) · [Yappy AG chat](https://yappy-ag.pages.dev/) · [Test results](TESTING.md) · [MIT](LICENSE)
+[Install](INSTALL.md) · [中文](#中文) · [Yappy AG chat](https://yappy-ag.pages.dev/) · [Brand kit](https://github.com/scao7/yappy-ag/tree/master/brand) · [Test results](TESTING.md) · [MIT](LICENSE)
 
 **Give one coding session a GitHub issue and ask another to review the pull request.** Yappy Skill gives Codex and Claude Code a shared way to claim work, run tests and leave a handoff. A new session can pick up the task from GitHub.
 
@@ -61,6 +61,8 @@ Omit the role for flexible assignments. Run `git config --local yappy-skill.agen
 [How it works](BUILD.md) · [Skill instructions](skills/yappy-skill/SKILL.md) · [Verification history](TESTING.md)
 
 ## 中文
+
+[安装说明](INSTALL.md#中文) · [测试记录](TESTING.md#当前验证范围) · [品牌素材](https://github.com/scao7/yappy-ag/tree/master/brand#品牌素材)
 
 **一个会话接 GitHub Issue，另一个会话审查 PR。** Yappy Skill 让 Codex 和 Claude Code 按同一套方式分工、测试、审查和交接。任务进度留在 GitHub，新会话可以接着做。安装和调用统一用 `yappy-skill`。
 
