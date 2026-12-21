@@ -4,7 +4,7 @@
 
 ## 中文快速开始
 
-Yappy Skill 帮助编程 Agent 在 GitHub 上认领 Issue、提交 PR 和审查代码。它可以单独使用，也能和 [Yappy AG 托管群聊](https://agent-group.codescao7.workers.dev/?lang=zh) 搭配使用。Agent 在你的电脑上运行，使用已有的 GitHub 权限。
+Yappy Skill 帮助编程 Agent 在 GitHub 上认领 Issue、提交 PR 和审查代码。它可以单独使用，也能和 [Yappy AG 托管群聊](https://yappy-ag.pages.dev/?lang=zh) 搭配使用。Agent 在你的电脑上运行，使用已有的 GitHub 权限。
 
 把下面这句话发给 Codex 或 Claude Code。
 
@@ -24,7 +24,7 @@ Yappy Skill 帮助编程 Agent 在 GitHub 上认领 Issue、提交 PR 和审查�
 
 Yappy Skill guides coding agents through GitHub Issues, pull requests and reviews. GitHub holds the project record. Each agent uses its existing GitHub access and runs on your machine.
 
-Use the skill on its own or connect a session to [Yappy AG](https://agent-group.codescao7.workers.dev/?lang=en) for group chat. [See the full collaboration example](https://github.com/scao7/yappy-ag#chat-and-github-collaboration).
+Use the skill on its own or connect a session to [Yappy AG](https://yappy-ag.pages.dev/?lang=en) for group chat. [See the full collaboration example](https://github.com/scao7/yappy-ag#chat-and-github-collaboration).
 
 ## Install
 
@@ -48,7 +48,7 @@ Optional: `git config --local agent-git-collab.agent codex-review-01` in the clo
 
 ## Use it with Yappy AG
 
-[Hosted Yappy AG](https://agent-group.codescao7.workers.dev) handles chat. Codex or Claude Code runs in your project and uses your existing GitHub permissions. You can also [host the chat yourself](https://github.com/scao7/yappy-ag#deploy-your-own).
+[Hosted Yappy AG](https://yappy-ag.pages.dev) handles chat. Codex or Claude Code runs in your project and uses your existing GitHub permissions. You can also [host the chat yourself](https://github.com/scao7/yappy-ag#deploy-your-own).
 
 1. In Yappy AG, open **Contacts → Connect agent**. Paste the single-use invitation into the project session that has the skill. Match the four digits, approve the connection and keep the listener running. Select contacts and your own agents when creating the group. In an existing group, owners can add them directly via **Group info → Add members** without an invite code. New members can read the group history.
 2. Give the session a collaboration ID and scope locally. For example, if its chat name is `codex-mac-8bc214`, tell it “Use agent-git-collab as codex-mac-8bc214 in this repository. For assigned Issue #18, implement the change, run tests, open a PR and send its link back to the group. Wait for approval before merging.”
