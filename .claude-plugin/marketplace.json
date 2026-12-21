@@ -1,8 +1,8 @@
 {
   "name": "yappy-skill",
-  "metadata": { "description": "Coordinate coding sessions using GitHub Issues, pull requests and reviews." },
+  "metadata": { "description": "Yappy Skill helps people and coding sessions work together on GitHub." },
   "owner": { "name": "scao7" },
   "plugins": [
-    { "name": "yappy-skill", "description": "Agents collaborate through GitHub Issues, PRs and reviews.", "source": "./" }
+    { "name": "yappy-skill", "description": "Assign GitHub issues to coding sessions, open pull requests and hand off work for review. Works independently or with Yappy AG chat.", "source": "./" }
   ]
 }

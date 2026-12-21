@@ -3,7 +3,7 @@
   "version": "0.6.0",
   "author": { "name": "scao7", "url": "https://github.com/scao7" },
   "repository": "https://github.com/scao7/yappy-skill",
-  "description": "Independent coding agents collaborate through GitHub Issues, pull requests, reviews and commits.",
+  "description": "Assign GitHub issues to coding sessions, open pull requests and hand off work for review. Works independently or with Yappy AG chat.",
   "license": "MIT",
   "skills": "./skills/",
   "hooks": "./hooks/claude-codex-hooks.json"
