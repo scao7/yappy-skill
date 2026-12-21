@@ -46,18 +46,36 @@ const { addressed } = require('../hooks/stop');
 test('one published name and version across plugin manifests and the installed skill', () => {
   const read = name => fs.readFileSync(path.join(__dirname, '..', name), 'utf8');
   const file = read('skills/yappy-skill/SKILL.md');
+  const description = JSON.parse(read('.claude-plugin/marketplace.json')).plugins[0].description;
+  assert.match(description, /GitHub/);
   assert.match(file, /^name: yappy-skill$/m);
   const version = file.match(/^  version: "([^"]+)"$/m)[1];
   for (const entry of ['.claude-plugin/plugin.json', '.codex-plugin/plugin.json', 'gemini-extension.json']) {
     const m = JSON.parse(read(entry));
     assert.strictEqual(m.name, 'yappy-skill');
     assert.strictEqual(m.version, version);
+    assert.strictEqual(m.description, description);
   }
   for (const entry of ['.claude-plugin/marketplace.json', '.agents/plugins/marketplace.json']) {
     const m = JSON.parse(read(entry));
     assert.strictEqual(m.name, 'yappy-skill');
     assert.deepStrictEqual(m.plugins.map(p => p.name), ['yappy-skill']);
   }
+});
+
+test('the illustrated README assignment reaches the session in the example', () => {
+  const read = name => fs.readFileSync(path.join(__dirname, '..', name), 'utf8');
+  const doc = read('README.md');
+  const comment = { body: doc.match(/```text\n([\s\S]+?)\n```/)[1] };
+  const id = comment.body.match(/^To: (\S+)$/m)[1];
+  assert.deepStrictEqual(addressed([comment], id), [comment]);
+  assert.deepStrictEqual(addressed([comment], 'someone-else'), []);
+  assert.ok(doc.includes('@' + id));
+  assert.ok(doc.includes('](docs/workflow.svg)'));
+  const figure = read('docs/workflow.svg');
+  for (const text of [id, 'Issue #18', 'Pull request #42']) assert.ok(figure.includes(text), text);
+  assert.ok(doc.includes('Please install https://github.com/scao7/yappy-skill'));
+  assert.ok(doc.includes('https://yappy-ag.pages.dev/'));
 });
 
 test('existing clones keep their identity until they set or explicitly clear the new key', () => {

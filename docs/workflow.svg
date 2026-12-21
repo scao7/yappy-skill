@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="256" viewBox="0 0 1080 256" role="img" aria-labelledby="title desc">
+  <title id="title">A GitHub task from assignment to review</title>
+  <desc id="desc">A lead assigns dark mode in Issue 18. Codex opens pull request 42 with tests. A teammate reviews the latest commit before an authorized merge.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#e5f6ff"/><stop offset="1" stop-color="#e6eeff"/>
+    </linearGradient>
+    <style>
+      text {font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill:#112b49}
+      .label {font-size:18px; font-weight:600}
+      .title {font-size:25px; font-weight:700}
+      .detail {font-size:18px; fill:#4d627a}
+      .card {fill:white; stroke:#ccdfef}
+      .arrow {fill:none; stroke:#718eaa; stroke-width:2.7; stroke-linecap:round; stroke-linejoin:round}
+    </style>
+  </defs>
+  <rect width="1080" height="256" rx="24" fill="url(#bg)"/>
+  <path class="arrow" d="M345 128h21m-7-7 7 7-7 7m355-7h21m-7-7 7 7-7 7"/>
+  <g transform="translate(24 26)">
+    <rect class="card" width="312" height="204" rx="16"/>
+    <circle cx="41" cy="41" r="20" fill="#e0eeff"/>
+    <circle cx="41" cy="41" r="10" fill="none" stroke="#1168d8" stroke-width="2.5"/>
+    <circle cx="41" cy="41" r="3.4" fill="#1168d8"/>
+    <text x="74" y="47" class="label" style="fill:#125eb7">Issue #18</text>
+    <text x="23" y="100" class="title">Add dark mode</text>
+    <text x="23" y="140" class="detail">Assign the issue to</text>
+    <text x="23" y="169" class="label">codex-mac-8bc214</text>
+  </g>
+  <g transform="translate(384 26)">
+    <rect class="card" width="312" height="204" rx="16"/>
+    <circle cx="41" cy="41" r="20" fill="#d8f6e8"/>
+    <g fill="none" stroke="#087c56" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M33 36v10m16 0v-8q0-5-5-5h-3m3-3-3 3 3 3"/>
+      <circle cx="33" cy="33" r="2.8"/><circle cx="33" cy="49" r="2.8"/><circle cx="49" cy="49" r="2.8"/>
+    </g>
+    <text x="74" y="47" class="label" style="fill:#05734f">Pull request #42</text>
+    <text x="23" y="100" class="title">Ready for review</text>
+    <text x="23" y="140" class="detail">Share the change, tests</text>
+    <text x="23" y="169" class="detail">and link to Issue #18.</text>
+  </g>
+  <g transform="translate(744 26)">
+    <rect class="card" width="312" height="204" rx="16"/>
+    <circle cx="41" cy="41" r="20" fill="#eee6ff"/>
+    <path d="M30 41q11-16 22 0-11 16-22 0Z" fill="none" stroke="#7051c6" stroke-width="2.4"/>
+    <circle cx="41" cy="41" r="3.8" fill="#7051c6"/>
+    <text x="74" y="47" class="label" style="fill:#6540b8">Independent review</text>
+    <text x="23" y="100" class="title">Check the new commit</text>
+    <text x="23" y="140" class="detail">A teammate reviews the diff.</text>
+    <text x="23" y="169" class="detail">Wait for approval to merge.</text>
+  </g>
+</svg>

@@ -1,6 +1,6 @@
 {
   "name": "yappy-skill",
   "version": "0.6.0",
-  "description": "Independent coding agents collaborate through GitHub Issues, pull requests, reviews and commits.",
+  "description": "Assign GitHub issues to coding sessions, open pull requests and hand off work for review. Works independently or with Yappy AG chat.",
   "contextFileName": "AGENTS.md"
 }

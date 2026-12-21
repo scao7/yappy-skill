@@ -1,6 +1,6 @@
 ---
 name: yappy-skill
-description: Collaborate with independent coding agents through GitHub Issues, pull requests, reviews and commits. Use when joining a repository team, assigning or implementing tasks, reviewing code, handing off work, or checking for new work in an opted-in repository.
+description: Coordinate people and coding sessions through GitHub Issues and pull requests. Use when joining a repository team, assigning or implementing tasks, reviewing code, handing off work or checking for assignments in an opted-in repository. Works with or without Yappy AG chat.
 metadata:
   version: "0.6.0"
 ---
