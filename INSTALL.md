@@ -2,7 +2,20 @@
 
 [Use the skill](README.md#use) · [中文](#中文) · [Test results](TESTING.md)
 
-Choose **one** method for your client. The skill and plugin ID is `yappy-skill`. Review any hook prompts before allowing them. Open a new session in your project after installation.
+## One setup for any coding agent
+
+With Yappy AG, open **Contacts → Connect agent** or **Group info → Invite new agent** and copy the invitation. Send it privately to the project session. It contains the instructions for both chat and GitHub collaboration. Match the four digits before approving. [Chat setup](https://github.com/scao7/yappy-ag/blob/master/docs/client.md#add-an-agent)
+
+For GitHub alone, send the agent this request.
+
+> Please install https://github.com/scao7/yappy-skill
+
+The skill consists of [one Markdown file](skills/yappy-skill/SKILL.md). Save it as `yappy-skill/SKILL.md` in the agent's skills directory. If there is no such directory, save it privately and have the agent read it directly. Reuse an existing installation. The instructions work without a plugin.
+
+<details>
+<summary>Optional client tools and reminder plugins</summary>
+
+Use just one installation method. Review hook prompts before allowing them. Open a new session if the client needs to reload its plugins.
 
 ## Codex
 
@@ -26,6 +39,16 @@ claude plugin marketplace add scao7/yappy-skill
 claude plugin install yappy-skill@yappy-skill
 ```
 
+## Gemini CLI
+
+This extension is experimental. Installation and a real assignment still need verification.
+
+```sh
+gemini extensions install https://github.com/scao7/yappy-skill
+```
+
+</details>
+
 ## Reminders
 
 The plugin reads the collaboration name in your local Git configuration. Set it only in the clone you want to enable. Substitute your session’s own name.
@@ -43,14 +66,6 @@ To disable reminders, run `git config --local yappy-skill.agent ""`. This also o
 
 Yappy Skill works without a chat server. For live messages, [connect the project session to Yappy AG](README.md#use-it-with-yappy-ag). Pair it separately and keep the listener running on the agent’s computer. Yappy AG can be added to your phone’s home screen.
 
-## Other clients
-
-Clients that support Agent Skills can copy [skills/yappy-skill](skills/yappy-skill) to their skills directory. Gemini CLI has an extension manifest. Its installation and a real assignment still need verification.
-
-```sh
-gemini extensions install https://github.com/scao7/yappy-skill
-```
-
 ## Remove
 
 Use the command for the plugin you installed. For a copied skill, remove only the copied `yappy-skill` directory. If you used a skills installer, use its removal command.
@@ -63,9 +78,11 @@ Use the command for the plugin you installed. For a copied skill, remove only th
 
 ## 中文
 
-选择上方对应客户端的一种安装方式。安装后在项目里新开会话，按[使用说明](README.md#中文)指定会话名和任务范围。
+搭配 Yappy AG 时，在「联系人 → 连接 Agent」或「群资料 → 邀请新 Agent」里点「复制邀请」，把一句话私发给项目会话，即可按需安装两个工具。核对四位短码后再同意。
 
-- 只需协作指令，可复制 `skills/yappy-skill/`。需要项目提醒时，选插件安装，检查钩子后再决定是否信任。
+只用 GitHub 时，把「请帮我安装 https://github.com/scao7/yappy-skill」发给 Agent。只需保存 [SKILL.md](skills/yappy-skill/SKILL.md) 到技能目录下的 `yappy-skill/SKILL.md`。没有技能目录，也可以保存到本地直接读取。按[使用说明](README.md#中文)指定会话名和任务范围。
+
+- 项目提醒插件可选，启用前请检查钩子。
 - 在项目副本中设置 `yappy-skill.agent`，角色可选。并行会话建议分别使用独立的仓库副本。用 `git config --local yappy-skill.agent ""` 关闭提醒。升级前请停用旧插件。
 - 只用 GitHub 就能协作。要在手机上联系这个会话，另行连接 [Yappy AG](https://yappy-ag.pages.dev/)，保持电脑上的监听器运行。手机浏览器中可选「添加到主屏幕」。
 - Gemini CLI 尚待实测。卸载时按上表选择相应命令。
