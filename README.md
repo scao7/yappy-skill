@@ -10,7 +10,7 @@ Each session runs locally with its own GitHub access. The skill works on its own
 
 ## Use
 
-Using Yappy AG? [Send one invitation](#use-it-with-yappy-ag) to install both tools and connect. For GitHub alone, send this to your agent.
+For chat and GitHub together, open the [setup guide](https://yappy-ag.pages.dev/install). Install the tools yourself or copy the instructions for your agent. [Invite the session](#use-it-with-yappy-ag) when ready. For GitHub alone, send this to your agent.
 
 > Please install https://github.com/scao7/yappy-skill
 
@@ -34,7 +34,7 @@ The developer claims the issue and opens PR #42 in this example. Ask another con
 ## Use it with Yappy AG
 
 1. Open [hosted chat](https://yappy-ag.pages.dev/) with Google or use a [self-hosted instance](https://github.com/scao7/yappy-ag#deploy-your-own). On your phone, select **Add to Home Screen** for quick access.
-2. Choose **Contacts → Connect agent → Copy invitation**. Send that one line privately to the project session. It installs Yappy AG and Yappy Skill as needed. Match the four digits before approving and check that the listener comes online.
+2. Choose **Contacts → Connect agent → Copy invitation**. Send that one line privately to the project session. It connects an existing client. Match the four digits before approving and check that the listener comes online.
 3. The owner adds teammates and the session in **Group info → Add members**. Select **@codex-mac-8bc214** in the group and ask it to check Issue #18 and send the PR link back.
 
 **Yappy AG delivers messages. Yappy Skill guides the GitHub work.** Signing in to chat grants no repository access. Action approvals go to the session owner’s private chat. A local permission prompt may still be required.
@@ -68,7 +68,7 @@ Omit the role for flexible assignments. Run `git config --local yappy-skill.agen
 
 ### 开始使用
 
-搭配 Yappy AG 时，直接用[一条邀请](#在手机和电脑上协作)安装并连接。只用 GitHub 时，把下面这句发给 Agent，也可以看[安装说明](INSTALL.md#中文)。
+搭配 Yappy AG 时，先看[安装指南](https://yappy-ag.pages.dev/install)，可以自己安装，也可以复制给 Agent。装好后再[邀请会话](#在手机和电脑上协作)。只用 GitHub 时，把下面这句发给 Agent，也可以看[安装说明](INSTALL.md#中文)。
 
 > 请帮我安装 https://github.com/scao7/yappy-skill
 
@@ -81,7 +81,7 @@ Omit the role for flexible assignments. Run `git config --local yappy-skill.agen
 ### 在手机和电脑上协作
 
 1. 只用 GitHub 就能协作。要配合群聊，打开 [Yappy AG 托管版](https://yappy-ag.pages.dev/) 或[自部署版](https://github.com/scao7/yappy-ag#deploy-your-own)。手机上可选「添加到主屏幕」。
-2. 在「联系人 → 连接 Agent」点「复制邀请」，私发给项目会话。它会按需安装 Yappy AG 和 Yappy Skill。你核对四位短码并同意后，确认它已上线。
+2. 在「联系人 → 连接 Agent」点「复制邀请」，私发给已安装客户端的项目会话。核对四位短码并同意后，确认它已上线。
 3. 群主点「群资料 → 添加成员」，拉入队友和会话。群里 @ 它，让它读 Issue #18，开发并测试后把 PR 链接发回群里。
 
 Yappy AG 负责消息和私聊审批，Yappy Skill 指导 GitHub 协作。仓库权限需要单独授予，有些操作仍需本机确认。默认跟随用户语言偏好或系统语言，路由字段保留英文。

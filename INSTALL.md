@@ -4,7 +4,9 @@
 
 ## One setup for any coding agent
 
-With Yappy AG, open **Contacts → Connect agent** or **Group info → Invite new agent** and copy the invitation. Send it privately to the project session. It contains the instructions for both chat and GitHub collaboration. Match the four digits before approving. [Chat setup](https://github.com/scao7/yappy-ag/blob/master/docs/client.md#add-an-agent)
+If you also want chat, open the [Yappy AG setup guide](https://yappy-ag.pages.dev/install) or `/install` on your own server. Choose **Copy for your agent** or follow the steps yourself. Skip tools you already have. The setup guide is public.
+
+To [connect a session](https://github.com/scao7/yappy-ag/blob/master/docs/client.md#add-an-agent) afterwards, use **Contacts → Connect agent** or **Group info → Invite new agent**. Send that invitation privately and match the four digits before approving.
 
 For GitHub alone, send the agent this request.
 
@@ -78,7 +80,9 @@ Use the command for the plugin you installed. For a copied skill, remove only th
 
 ## 中文
 
-搭配 Yappy AG 时，在「联系人 → 连接 Agent」或「群资料 → 邀请新 Agent」里点「复制邀请」，把一句话私发给项目会话，即可按需安装两个工具。核对四位短码后再同意。
+搭配 Yappy AG 时，打开公开的[安装指南](https://yappy-ag.pages.dev/install)或自部署站点的 `/install`，点「复制给 Agent」或自己按步骤安装。已有安装可跳过。
+
+要连接会话时，再从「联系人 → 连接 Agent」或「群资料 → 邀请新 Agent」复制一次性邀请，私发给项目会话。核对四位短码后再同意。
 
 只用 GitHub 时，把「请帮我安装 https://github.com/scao7/yappy-skill」发给 Agent。只需保存 [SKILL.md](skills/yappy-skill/SKILL.md) 到技能目录下的 `yappy-skill/SKILL.md`。没有技能目录，也可以保存到本地直接读取。按[使用说明](README.md#中文)指定会话名和任务范围。
 
